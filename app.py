@@ -26,7 +26,7 @@ def verify_webhook():
     if (
         mode == "subscribe"
         and VERIFY_TOKEN
-        and hmac.compare_digest(token, VERIFY_TOKEN)
+        and hmac.compare_digest(token.encode("utf-8"), VERIFY_TOKEN.encode("utf-8"))
     ):
         print("Webhook Meta vérifié !", flush=True)
         return Response(challenge, status=200, mimetype="text/plain")
